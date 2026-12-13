@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "owner": "pcchbdhwu",
+  "as_of": "2026-12-13",
+  "featured": "designer",
+  "projects": [
+    {
+      "slug": "designer",
+      "url": "https://github.com/pcchbdhwu/designer",
+      "summary": "An AI design skill for Antigravity. Compare visual layouts, choose what to borrow from references and check results by medium. 跨媒介设计技能，覆盖界面、海报、展陈网页、演示文稿、公众号和视频剪辑。",
+      "tasks": [
+        "UI design review",
+        "poster composition",
+        "exhibition web design",
+        "slide typography",
+        "WeChat article layout",
+        "video edit timing",
+        "reference curation"
+      ],
+      "modes": [
+        "app-ui",
+        "poster",
+        "web-stage",
+        "deck",
+        "wechat",
+        "video-edit",
+        "curate"
+      ],
+      "requirements": "Python 3.10+ standard library for the preview. The skill requires a host that reads SKILL.md. Browser and media checks have optional dependencies.",
+      "limits": "Seven JSON briefs and four HTML studies. The preview uses simulated data. Full briefs can include local paths. No PPTX or finished video export in this demo.",
+      "source_url": "https://github.com/pcchbdhwu/designer/blob/6b4f5886b67a87d2ef6d9f6606668d302759e858/SKILL.md",
+      "samples_url": "https://github.com/pcchbdhwu/designer/blob/6b4f5886b67a87d2ef6d9f6606668d302759e858/examples/briefs.json",
+      "gallery_url": "https://github.com/pcchbdhwu/designer/blob/6b4f5886b67a87d2ef6d9f6606668d302759e858/docs/gallery.md",
+      "evidence_url": "https://github.com/pcchbdhwu/designer/blob/6b4f5886b67a87d2ef6d9f6606668d302759e858/tests/test_designer_skill.py",
+      "verification_from_repo_root": [
+        "python -B -m unittest discover -s tests -p \"test_*.py\" -v",
+        "python -B examples/preview.py --out-dir preview"
+      ],
+      "verified_revision": "6b4f5886b67a87d2ef6d9f6606668d302759e858",
+      "verification_scope": "Offline tests and a new output directory. Independent design review, live host invocation and external media workflows require separate checks.",
+      "license": "MIT"
+    },
+    {
+      "slug": "multisim-lab-kit",
+      "url": "https://github.com/pcchbdhwu/multisim-lab-kit",
+      "summary": "NI Multisim MCP server and Python tools for oscilloscope CSV analysis, Vpp, frequency and phase. Multisim 示波器波形分析、相位差测量与电路实验档位规划。",
+      "tasks": [
+        "Multisim MCP",
+        "Multisim 示波器",
+        "NI Multisim XSC1",
+        "Lissajous phase",
+        "RC lab waveform"
+      ],
+      "requirements": "Python 3.10+ for core tests. Live COM needs a licensed NI Multisim installation, a compatible 32-bit Windows Python and the multisim-mcp backend.",
+      "limits": "The analyzer expects complete numeric rows and rising zero crossings. Live GUI actions require separate authorization.",
+      "source_url": "https://github.com/pcchbdhwu/multisim-lab-kit/blob/cf1b4d513a616155f580b0382f68b043e06609ae/multisim_serve_experiment.py",
+      "evidence_url": "https://github.com/pcchbdhwu/multisim-lab-kit/blob/cf1b4d513a616155f580b0382f68b043e06609ae/tests/test_core_unit.py",
+      "verification_from_repo_root": [
+        "python -B -m unittest discover -s tests -p \"test_core_*.py\" -v"
+      ],
+      "verified_revision": "cf1b4d513a616155f580b0382f68b043e06609ae",
+      "verification_scope": "Pinned tests only. The offline tests cover waveform calculations, a template, tool discovery and the stdio handshake. They do not certify a specific installation or a live instrument.",
+      "license": "MIT",
+      "stdio_from_checkout": [
+        "python",
+        "-B",
+        "multisim_serve_experiment.py"
+      ]
+    },
+    {
+      "slug": "gpu-rent-llm-kit",
+      "url": "https://github.com/pcchbdhwu/gpu-rent-llm-kit",
+      "summary": "AutoDL GPU watcher and LLM deployment tools. Filter by stock, hardware and budget, then check a remote GPU over SSH. AutoDL 抢卡前库存监测、预算检查与大模型部署预检。",
+      "tasks": [
+        "AutoDL GPU watcher",
+        "AutoDL 抢卡",
+        "AutoDL 显卡库存",
+        "AutoDL LLM",
+        "AutoDL GPU 监测"
+      ],
+      "requirements": "Node.js 22+ and the locked npm dependencies for watcher tests. The deployment pipeline uses Python 3.10+ and OpenSSH.",
+      "limits": "Live use needs an authorized account. Creating, cloning, powering on and running cloud resources may incur charges. Watcher tests use synthetic offers.",
+      "source_url": "https://github.com/pcchbdhwu/gpu-rent-llm-kit/blob/606ab432d7b33c4a0f733ba23cc15324ce1144e8/watcher/src/matching.mjs",
+      "evidence_url": "https://github.com/pcchbdhwu/gpu-rent-llm-kit/blob/606ab432d7b33c4a0f733ba23cc15324ce1144e8/watcher/tests/p0-safe-watcher.test.mjs",
+      "verification_from_repo_root": [
+        "cd watcher",
+        "npm ci --ignore-scripts --no-audit --no-fund",
+        "node --test \"tests/*.test.mjs\"",
+        "cd .."
+      ],
+      "verified_revision": "606ab432d7b33c4a0f733ba23cc15324ce1144e8",
+      "verification_scope": "Pinned tests only. The watcher tests use fixtures and local mocks. Installing dependencies may contact npm. An offline pass is not evidence of a successful live rental or model deployment.",
+      "license": "MIT"
+    },
+    {
+      "slug": "agy-hive-studio",
+      "url": "https://github.com/pcchbdhwu/agy-hive-studio",
+      "summary": "Google Antigravity swarm visualizer for /swarm sessions. A read-only MCP App with a Chinese progress digest. Antigravity 多智能体协作看板与进度可视化。",
+      "tasks": [
+        "Antigravity swarm visualizer",
+        "Antigravity 多智能体 可视化",
+        "agy swarm",
+        "Swarm Studio",
+        "Antigravity 中文看板"
+      ],
+      "requirements": "Node.js 20+. Reading live team state requires compatible local Google Antigravity data.",
+      "limits": "Read-only board. Does not control workers. Live snapshots may contain board posts, file names and local paths.",
+      "source_url": "https://github.com/pcchbdhwu/agy-hive-studio/blob/a22426c397444b8b074983b1621a1847c8277f96/server/hive-mcp-server.mjs",
+      "evidence_url": "https://github.com/pcchbdhwu/agy-hive-studio/blob/a22426c397444b8b074983b1621a1847c8277f96/tests/test-swarm-hive.mjs",
+      "verification_from_repo_root": [
+        "node --test tests/test-swarm-hive.mjs"
+      ],
+      "verified_revision": "a22426c397444b8b074983b1621a1847c8277f96",
+      "verification_scope": "Pinned tests only. The tests cover synthetic swarm state, MCP stdio and the packaged view. The plugin installer and the stdio server have separate entry points.",
+      "license": "MIT",
+      "stdio_from_checkout": [
+        "node",
+        "server/hive-mcp-server.mjs"
+      ]
+    }
+  ]
+}
